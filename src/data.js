@@ -1,4 +1,4 @@
-export const cats = ['All', 'AI/ML', 'Research', 'Full stack', 'Mobile', 'Hardware']
+export const cats = ['All', 'AI/ML', 'Full stack', 'Mobile', 'Hardware']
 
 export const projects = [
   {
@@ -36,15 +36,6 @@ export const projects = [
     repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
     live: '', // optional live demo URL
     limit: 'Design and proposal stage. Not tested with users.',
-  },
-  {
-    t: 'Diabetic retinopathy detection', tag: 'Explainable eye-scan screening.', cat: ['AI/ML', 'Research'],
-    d: 'The ICMR Topic 55 proposal: a CNN-based screening approach trained across several public datasets, with heatmaps that show clinicians why it flagged a scan.',
-    steps: ['Combine APTOS, EyePACS, IDRiD', 'Fine-tune a CNN', 'Explain with Grad-CAM', 'Shrink for edge devices'],
-    tags: ['Python', 'CNN', 'Grad-CAM', 'Transfer learning'],
-    repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
-    live: '', // optional live demo URL
-    limit: 'Proposal only. No model results are claimed.',
   },
 ]
 

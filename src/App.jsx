@@ -105,7 +105,7 @@ export default function App() {
             <div className="about">
               <R i={0}>
                 <p>I'm a Computer Science and AI undergraduate at SRM Institute of Science and Technology, Tiruchirappalli. I started in June 2025 and graduate in 2029.</p>
-                <p>I did a full-stack internship at Marcello in Trichy, then used what I learned to build my own iOS app. I'm also part of a research group working on an ICMR grant proposal, which is where I learned to read papers before writing code.</p>
+                <p>I did a full-stack internship at Marcello in Trichy, then used what I learned to build my own iOS app. I'm also part of a university research group, which is where I learned to read papers before writing code. Now I'm a Software Developer Intern at the Centre for Digital Infrastructure, NIT Tiruchirappalli.</p>
                 <p>I'm still early. I know a little Python and C and a bit of Java, and I'd rather say that than pad a skills list. I learn by shipping something small and fixing what breaks.</p>
               </R>
               <R i={1}>
@@ -126,7 +126,7 @@ export default function App() {
             </div>
             <div className="threads">
               <R className="thread" i={0}><h3>Backend and full-stack</h3><p>Where I spent my internship.</p><Tags list={skills.backend} /></R>
-              <R className="thread" i={1}><h3>AI and research</h3><p>From the ICMR and ICSSR proposals.</p><Tags list={skills.ai} /></R>
+              <R className="thread" i={1}><h3>AI and research</h3><p>From research-group proposal work and my own AI features.</p><Tags list={skills.ai} /></R>
               <R className="thread" i={2}><h3>Mobile and hardware</h3><p>Apps on iPhone, boards on a bench.</p><Tags list={skills.mobile} /></R>
             </div>
           </div>
@@ -146,8 +146,8 @@ export default function App() {
               <R as="article" i={1}>
                 <div className="when">2025 – present</div>
                 <div>
-                  <h3>Research group member<small>ICMR grant proposal, SRM IST Tiruchirappalli</small></h3>
-                  <p>Wrote and expanded the Topic 55 proposal on AI-based diabetic retinopathy detection, working with the group's principal coordinator.</p>
+                  <h3>Research group member<small>SRM IST Tiruchirappalli</small></h3>
+                  <p>Contributing to grant-proposal writing with the group's principal coordinator. Proposal details stay private until they are published.</p>
                 </div>
               </R>
               <R as="article" i={2}>
@@ -180,40 +180,20 @@ export default function App() {
 
         <Play />
 
-        <section className="s" id="research">
-          <div className="wrap">
-            <Heading n="07">Research desk</Heading>
-            <div className="desk">
-              <R className="paper" i={0}>
-                <span className="label">ICMR · Topic 55</span>
-                <h3>AI-based diabetic retinopathy detection</h3>
-                <p>A 23-page proposal (later expanded to a full research version) built around cross-dataset training on APTOS 2019, EyePACS and IDRiD, Grad-CAM explanations, and a model small enough to run on edge devices.</p>
-                <p className="limit">Proposal stage. No accuracy or clinical results are claimed.</p>
-              </R>
-              <R className="paper" i={1}>
-                <span className="label">ICSSR · Topic 16</span>
-                <h3>AI in education</h3>
-                <p>Our team's pick for the ICSSR Major/Minor Research Proposal call for 2026–27, on how AI fits into teaching and learning.</p>
-                <p className="limit">Proposal stage. Nothing here has been funded or published.</p>
-              </R>
-            </div>
-          </div>
-        </section>
-
         <section className="s" id="now">
           <div className="wrap">
-            <Heading n="08">Now</Heading>
+            <Heading n="07">Now</Heading>
             <div className="now">
               <R i={0}><span className="label">Building</span><h3>My Fit, an iOS calorie tracker</h3><p>Adding AI meal logging and workout sets. Daily weight tracking is next.</p></R>
               <R i={1}><span className="label">Planning</span><h3>Swift Student Challenge 2027</h3><p>I want to enter. I haven't settled on the app idea yet.</p></R>
-              <R i={2}><span className="label">Looking for</span><h3>Internships</h3><p>Software development, Java backend, full-stack, digital infrastructure and AI/ML.</p></R>
+              <R i={2}><span className="label">Interning</span><h3>Software Developer Intern, CDI</h3><p>Centre for Digital Infrastructure, NIT Tiruchirappalli, 4–31 December 2026.</p></R>
             </div>
           </div>
         </section>
 
         <section className="s" id="contact">
           <div className="wrap">
-            <Heading n="09">Say hello</Heading>
+            <Heading n="08">Say hello</Heading>
             <div className="contact">
               <R i={0}>
                 <p className="big">Got an idea, an internship or a bug nobody wants?</p>
