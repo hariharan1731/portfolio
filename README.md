@@ -1,6 +1,6 @@
 # Hariharan B — Portfolio
 
-React (Vite) front end + a Node serverless function for the contact form, built for Vercel. [Live site](https://proj-hari-b62b.vercel.app)
+React (Vite) front end + a Node serverless function for the contact form, built for Vercel. [Live site](https://proj-three-kappa.vercel.app)
 
 ![Portfolio home page](docs/screenshot.png)
 
