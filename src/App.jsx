@@ -34,7 +34,7 @@ export default function App() {
 
       <header className="bar">
         <div className="wrap">
-          <a className="mark" href="#top" aria-label="Hariharan, home">hari<i>.</i></a>
+          <a className="mark" href="#top" aria-label="hari, home">hari<i>.</i></a>
           <span className="label loc">Tiruchirappalli, India · IST</span>
           <nav aria-label="Main">
             <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a>
@@ -54,7 +54,7 @@ export default function App() {
           </h1>
           <p className="sub">
             I'm Hariharan, a second-year CS and AI student who builds apps, backends and research prototypes. Currently chasing{' '}
-            <span className="rot" aria-label="Java backend, full-stack, AI/ML and digital infrastructure">
+            <span className="rot"><span className="sr">Java backend, full-stack, AI/ML and digital infrastructure</span>
               <span className="rot-in" aria-hidden="true">
                 <b>Java backend</b><b>full-stack</b><b>AI/ML</b><b>digital infrastructure</b><b>Java backend</b>
               </span>
