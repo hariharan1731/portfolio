@@ -1,4 +1,4 @@
-export const cats = ['All', 'AI/ML', 'Research', 'Full stack', 'Mobile', 'Hardware']
+export const cats = ['All', 'AI/ML', 'Full stack', 'Mobile', 'Hardware']
 
 export const projects = [
   {
@@ -14,8 +14,8 @@ export const projects = [
     t: 'Order-to-Audit', tag: 'One order, followed all the way to its audit trail.', cat: ['Full stack'],
     d: 'A full-stack project I built for my NIT Tiruchirappalli Centre for Digital Infrastructure internship application, using what I learned at Marcello.',
     steps: ['Place an order', 'Process and record it', 'Log every change', 'Audit the history'],
-    tags: ['Full stack', 'Internship project'],
-    repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    repo: 'https://github.com/hariharan1731/order-to-audit',
     live: '', // optional live demo URL
     limit: 'Built for my application. No selection outcome is claimed.',
   },
@@ -36,24 +36,6 @@ export const projects = [
     repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
     live: '', // optional live demo URL
     limit: 'Design and proposal stage. Not tested with users.',
-  },
-  {
-    t: 'Diabetic retinopathy detection', tag: 'Explainable eye-scan screening.', cat: ['AI/ML', 'Research'],
-    d: 'The ICMR Topic 55 proposal: a CNN-based screening approach trained across several public datasets, with heatmaps that show clinicians why it flagged a scan.',
-    steps: ['Combine APTOS, EyePACS, IDRiD', 'Fine-tune a CNN', 'Explain with Grad-CAM', 'Shrink for edge devices'],
-    tags: ['Python', 'CNN', 'Grad-CAM', 'Transfer learning'],
-    repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
-    live: '', // optional live demo URL
-    limit: 'Proposal only. No model results are claimed.',
-  },
-  {
-    t: 'EMD Quarters Map Portal', tag: 'A map my dad can update from his phone.', cat: ['Full stack'],
-    d: "A lightweight HTML portal for NIT Trichy's Estate Maintenance Department. My dad logs quarters details himself and shares them with new faculty. It's built to run smoothly on a low-end phone.",
-    steps: ['Open the map', 'Tap a quarter', 'Log its details', 'Share with new faculty'],
-    tags: ['HTML', 'Low-end devices'],
-    repo: '', // paste the GitHub URL, e.g. 'https://github.com/hariharan1731/my-fit'
-    live: '', // optional live demo URL
-    limit: "Built for one department's use, not a public product.",
   },
 ]
 

@@ -259,3 +259,5 @@ details.card[open] .body{animation:openb .45s cubic-bezier(.2,.8,.2,1)}
   .proj .schem li{opacity:1;transform:none}
   .proj .schem ol::before{transform:none}
 }
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
