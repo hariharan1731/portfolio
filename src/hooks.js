@@ -44,12 +44,21 @@ export function useSiteEffects(motion, ringRef, progRef) {
     const mq = document.querySelector('.marquee:not(.alt) > div')
     const lns = [...document.querySelectorAll('.hero h1 .ln')]
     const secs = [...document.querySelectorAll('main section.s')]
-    const navs = [...document.querySelectorAll('nav a')]
+    const navs = [...document.querySelectorAll('nav a, .sdots a')]
+    const tl = document.querySelector('.tl')
 
     const onMove = (e) => {
       if (!fine) return
       tx = e.clientX; ty = e.clientY
       ring.classList.add('show')
+      document.body.style.setProperty('--px', (tx / window.innerWidth - 0.5).toFixed(3))
+      document.body.style.setProperty('--py', (ty / window.innerHeight - 0.5).toFixed(3))
+      const g = e.target.closest('.schem,.now>div,details.card,.paper,.process>div')
+      if (g) {
+        const gr = g.getBoundingClientRect()
+        g.style.setProperty('--sx', e.clientX - gr.left + 'px')
+        g.style.setProperty('--sy', e.clientY - gr.top + 'px')
+      }
       document.body.style.setProperty('--mx', tx + 'px')
       document.body.style.setProperty('--my', ty + 'px')
 
@@ -78,11 +87,17 @@ export function useSiteEffects(motion, ringRef, progRef) {
 
     const onDown = (e) => {
       if (!on() || e.target.closest('input,textarea,.ltr')) return
+      const rp = document.createElement('span')
+      rp.className = 'ripple'
+      rp.style.left = e.clientX + 'px'
+      rp.style.top = e.clientY + 'px'
+      document.body.appendChild(rp)
+      setTimeout(() => rp.remove(), 800)
       for (let i = 0; i < 7; i++) {
         const s = document.createElement('span')
         s.textContent = '✦'
         s.setAttribute('aria-hidden', 'true')
-        s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;color:#2b44d6;font-size:${10 + Math.random() * 10}px;pointer-events:none;z-index:250;line-height:1`
+        s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;color:${['#8b6bff', '#22d3ee', '#ff4d8d'][i % 3]};font-size:${10 + Math.random() * 10}px;pointer-events:none;z-index:250;line-height:1`
         document.body.appendChild(s)
         const a = (Math.PI * 2 * i) / 7 + Math.random() * 0.6
         const d = 34 + Math.random() * 34
@@ -112,6 +127,12 @@ export function useSiteEffects(motion, ringRef, progRef) {
       } else {
         lns.forEach((l) => { l.style.transform = '' })
         if (mqa) mqa.playbackRate = 1
+      }
+
+      if (tl) {
+        const r = tl.getBoundingClientRect()
+        const p = Math.max(0, Math.min(1, (window.innerHeight * 0.65 - r.top) / r.height))
+        tl.style.setProperty('--p', on() ? p.toFixed(3) : 1)
       }
 
       let cur = ''

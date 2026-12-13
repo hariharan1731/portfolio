@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { MotionCtx, prefersReduced, useSiteEffects } from './hooks'
-import { R, Heading, Curtain, Stat, Proj, Play, Contact } from './components'
-import { cats, projects, skills, wins, links } from './data'
+import { R, Heading, Curtain, Stat, Proj, Play, Contact, Scrub, Orbit, Cube, SideDots, Particles } from './components'
+import { cats, projects, wins, links } from './data'
 
 const words = ['Sketch', 'Build', 'Break', 'Refine']
 const marqueeA = [...words, ...words, ...words, ...words]
 const hire = ['Open to internships', 'Java backend', 'Full-stack', 'AI/ML', 'Digital infrastructure']
 const marqueeB = [...hire, ...hire]
 const heroLines = ['Build small.', 'Ship honest.', 'Keep learning.']
-
-function Tags({ list }) {
-  return <div className="tags">{list.map((s) => <span key={s}>{s}</span>)}</div>
-}
 
 export default function App() {
   const [motion, setMotion] = useState(() => !prefersReduced())
@@ -28,13 +24,16 @@ export default function App() {
     <MotionCtx.Provider value={motion}>
       <a className="skip" href="#main">Skip to content</a>
       <div id="prog" ref={progRef} aria-hidden="true" />
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
+      <Particles />
       <div className="gridbg" aria-hidden="true" />
+      <SideDots />
       <div id="ring" ref={ringRef} aria-hidden="true" />
       <Curtain />
 
       <header className="bar">
         <div className="wrap">
-          <a className="mark" href="#top" aria-label="Hariharan, home">hari<i>.</i></a>
+          <a className="mark" href="#top" aria-label="Hariharan, home">Hari<i>.</i></a>
           <span className="label loc">Tiruchirappalli, India · IST</span>
           <nav aria-label="Main">
             <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a>
@@ -45,6 +44,7 @@ export default function App() {
 
       <main id="main">
         <div className="wrap hero" id="top">
+          <Cube />
           <h1 aria-label="Build small. Ship honest. Keep learning.">
             {heroLines.map((l) => (
               <span className="ln" aria-hidden="true" key={l}>
@@ -74,9 +74,9 @@ export default function App() {
         <section className="s" id="intro">
           <div className="wrap">
             <Heading n="01">Hello, I'm Hari.</Heading>
-            <R as="p" className="lead">
-              I work across web backends, mobile apps and applied AI. I like projects where a real person, like a patient, a driver or my own dad, ends up using the thing. <a href="#about">More about me</a>.
-            </R>
+            <Scrub text="I work across web backends, mobile apps and applied AI. I like projects where a real person, like a patient, a driver or my own dad, ends up using the thing.">
+              <a href="#about">More about me</a>.
+            </Scrub>
             <div className="stats">
               <Stat i={0} n={projects.length} label="projects below" />
               <Stat i={1} n={2} label="research proposals" />
@@ -124,11 +124,7 @@ export default function App() {
               <R i={2}><span className="label">Step 3</span><b>Break</b><p>Test it on a slow phone, bad input and a tired user.</p></R>
               <R i={3}><span className="label">Step 4</span><b>Refine</b><p>Cut what isn't needed and fix what is.</p></R>
             </div>
-            <div className="threads">
-              <R className="thread" i={0}><h3>Backend and full-stack</h3><p>Where I spent my internship.</p><Tags list={skills.backend} /></R>
-              <R className="thread" i={1}><h3>AI and research</h3><p>From the ICMR and ICSSR proposals.</p><Tags list={skills.ai} /></R>
-              <R className="thread" i={2}><h3>Mobile and hardware</h3><p>Apps on iPhone, boards on a bench.</p><Tags list={skills.mobile} /></R>
-            </div>
+            <Orbit />
           </div>
         </section>
 
@@ -137,20 +133,27 @@ export default function App() {
             <Heading n="04">Experience and education</Heading>
             <div className="tl">
               <R as="article" i={0}>
+                <div className="when">Winter 2026</div>
+                <div>
+                  <h3>Software Developer Intern (provisionally selected)<small>Centre for Digital Infrastructure, NIT Tiruchirappalli</small></h3>
+                  <p>Selected after an individual shortlisting project, Order-to-Audit, a Java and Spring Boot system for orders, production and inventory.</p>
+                </div>
+              </R>
+              <R as="article" i={1}>
                 <div className="when">15 Jun – 14 Jul 2026</div>
                 <div>
                   <h3>Full-stack developer intern<small>Marcello, Trichy</small></h3>
                   <p>A month of hands-on full-stack work. I used what I learned afterwards in my own apps.</p>
                 </div>
               </R>
-              <R as="article" i={1}>
+              <R as="article" i={2}>
                 <div className="when">2025 – present</div>
                 <div>
                   <h3>Research group member<small>ICMR grant proposal, SRM IST Tiruchirappalli</small></h3>
                   <p>Wrote and expanded the Topic 55 proposal on AI-based diabetic retinopathy detection, working with the group's principal coordinator.</p>
                 </div>
               </R>
-              <R as="article" i={2}>
+              <R as="article" i={3}>
                 <div className="when">Jun 2025 – Jun 2029 (expected)</div>
                 <div>
                   <h3>B.Tech, Computer Science and AI<small>SRM Institute of Science and Technology, Tiruchirappalli Campus</small></h3>
@@ -231,7 +234,7 @@ export default function App() {
 
       <footer>
         <div className="wrap">
-          <span className="mark">hari<i>.</i></span>
+          <span className="mark">Hari<i>.</i></span>
           <div className="soc">
             <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>

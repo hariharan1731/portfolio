@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { useInView, useMotion } from './hooks'
-import { links } from './data'
+import { links, skills } from './data'
 
 /** Any element that fades up when it scrolls into view. `as` picks the tag, `i` staggers siblings. */
 export function R({ as: Tag = 'div', i = 0, className, style, children, ...rest }) {
@@ -51,8 +51,13 @@ export function Curtain() {
   if (gone) return null
   return (
     <div id="curtain" aria-hidden="true">
-      <span>hari<i>.</i></span>
-      <span id="cnt">{c}</span>
+      <div className="cur-half l" />
+      <div className="cur-half r" />
+      <div className="cur-mid">
+        <b>Hari<i>.</i></b>
+        <div className="cur-bar"><i style={{ width: c + '%' }} /></div>
+        <span id="cnt">{c}%</span>
+      </div>
     </div>
   )
 }
@@ -123,7 +128,7 @@ export function Play() {
   const tref = useRef(50)
   tref.current = tension
 
-  const chars = 'hari.'.split('')
+  const chars = 'Hari.'.split('')
   const els = useRef([])
   const st = useRef(chars.map(() => ({ x: 0, y: 0, vx: 0, vy: 0 })))
   const active = useRef(-1)
@@ -223,7 +228,7 @@ export function Play() {
         <Heading n="06">Play</Heading>
         <div className="play">
           <span className="label">Grab a letter and let go</span>
-          <div className="stage" ref={stageRef} role="group" aria-label="Draggable letters spelling hari.">
+          <div className="stage" ref={stageRef} role="group" aria-label="Draggable letters spelling Hari.">
             {chars.map((c, i) => (
               <span
                 key={i}
@@ -308,4 +313,168 @@ export function Contact() {
       {out && <div id="out" style={{ display: 'block' }}>{out}</div>}
     </form>
   )
+}
+
+/** Words light up one by one as the paragraph scrolls through the screen. */
+export function Scrub({ text, children }) {
+  const motion = useMotion()
+  const ref = useRef(null)
+  const words = text.split(' ')
+  useEffect(() => {
+    const el = ref.current
+    const spans = [...el.querySelectorAll('.sw')]
+    if (!motion) { spans.forEach((s) => s.style.removeProperty('--t')); return }
+    let raf = 0
+    const upd = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.6)))
+      spans.forEach((s, i) => {
+        const t = Math.min(1, Math.max(0, p * (spans.length + 6) - i))
+        s.style.setProperty('--t', t.toFixed(3))
+      })
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(upd) }
+    upd()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf) }
+  }, [motion])
+  return (
+    <p className="lead" ref={ref}>
+      {words.map((w, i) => <Fragment key={i}><span className="sw">{w}</span>{' '}</Fragment>)}
+      {children}
+    </p>
+  )
+}
+
+/** Skills orbiting a centre. Hover to pause. */
+export function Orbit() {
+  const rings = [
+    { name: 'Backend and full-stack', list: skills.backend, r: 105, dur: '38s', c: '#8b6bff', rev: false },
+    { name: 'AI and research', list: skills.ai, r: 180, dur: '58s', c: '#22d3ee', rev: true },
+    { name: 'Mobile and hardware', list: skills.mobile, r: 250, dur: '80s', c: '#ff4d8d', rev: false },
+  ]
+  return (
+    <R className="orbit-wrap">
+      <div className="orbit" role="group" aria-label="Skills grouped in three rings">
+        <div className="core">Hari<i>.</i></div>
+        {rings.map((g, gi) => (
+          <Fragment key={g.name}>
+            <div className="path" style={{ '--r': g.r + 'px' }} />
+            <div className={'ring' + (g.rev ? ' rev' : '')} style={{ '--dur': g.dur, '--r': g.r + 'px', '--c': g.c }}>
+              {g.list.map((t, i) => (
+                <span className="node" key={t} style={{ '--a': (i * 360) / g.list.length + gi * 28 + 'deg' }}>
+                  <b>{t}</b>
+                </span>
+              ))}
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <div className="legend">
+        {rings.map((g) => <span key={g.name} style={{ '--c': g.c }}><i />{g.name}</span>)}
+      </div>
+    </R>
+  )
+}
+
+/** Two nested wireframe cubes that spin and lean toward the cursor. */
+export function Cube() {
+  const faces = [0, 1, 2, 3, 4, 5]
+  return (
+    <div className="cube-wrap" aria-hidden="true">
+      <div className="cube">{faces.map((f) => <i key={f} />)}</div>
+      <div className="cube in">{faces.map((f) => <i key={f} />)}</div>
+    </div>
+  )
+}
+
+/** Dots down the right edge that show where you are. */
+export function SideDots() {
+  const sections = [
+    ['intro', 'Intro'], ['work', 'Work'], ['about', 'About'], ['journey', 'Journey'], ['achievements', 'Achievements'],
+    ['play', 'Play'], ['research', 'Research'], ['now', 'Now'], ['contact', 'Contact'],
+  ]
+  return (
+    <nav className="sdots" aria-label="Sections">
+      {sections.map(([id, label]) => <a key={id} href={'#' + id} aria-label={label} title={label} />)}
+    </nav>
+  )
+}
+
+/** Drifting dots joined by lines, with a glowing trail behind the cursor. */
+export function Particles() {
+  const motion = useMotion()
+  const mref = useRef(motion)
+  mref.current = motion
+  const ref = useRef(null)
+  useEffect(() => {
+    const cv = ref.current
+    const ctx = cv.getContext('2d')
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    let w = 0, h = 0, raf = 0, mx = -999, my = -999
+    let pts = [], trail = []
+    const init = () => {
+      w = window.innerWidth; h = window.innerHeight
+      cv.width = w * dpr; cv.height = h * dpr
+      cv.style.width = w + 'px'; cv.style.height = h + 'px'
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const n = Math.round(Math.min(80, Math.max(24, (w * h) / 22000)))
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.4 + 0.6,
+      }))
+    }
+    const move = (e) => {
+      mx = e.clientX; my = e.clientY
+      if (mref.current && Math.random() < 0.6) {
+        trail.push({ x: mx, y: my, vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9, l: 1, hue: Math.random() < 0.5 ? 265 : 190 })
+        if (trail.length > 90) trail.shift()
+      }
+    }
+    const draw = () => {
+      raf = requestAnimationFrame(draw)
+      ctx.clearRect(0, 0, w, h)
+      if (!mref.current) return
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy
+        if (p.x < 0 || p.x > w) p.vx *= -1
+        if (p.y < 0 || p.y > h) p.vy *= -1
+        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy)
+        if (d < 130 && d > 0) { p.x += (dx / d) * 0.9; p.y += (dy / d) * 0.9 }
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]
+        ctx.fillStyle = 'rgba(170,160,255,.7)'
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill()
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y)
+          if (d < 125) {
+            ctx.strokeStyle = `rgba(139,107,255,${(1 - d / 125) * 0.35})`
+            ctx.lineWidth = 1
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+          }
+        }
+        const dm = Math.hypot(a.x - mx, a.y - my)
+        if (dm < 170) {
+          ctx.strokeStyle = `rgba(34,211,238,${(1 - dm / 170) * 0.55})`
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke()
+        }
+      }
+      trail = trail.filter((t) => t.l > 0)
+      for (const t of trail) {
+        t.x += t.vx; t.y += t.vy; t.l -= 0.025
+        ctx.fillStyle = `hsla(${t.hue},90%,65%,${Math.max(0, t.l) * 0.8})`
+        ctx.beginPath(); ctx.arc(t.x, t.y, 2.4 * t.l + 0.4, 0, 6.283); ctx.fill()
+      }
+    }
+    init()
+    raf = requestAnimationFrame(draw)
+    window.addEventListener('resize', init)
+    window.addEventListener('pointermove', move)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', init); window.removeEventListener('pointermove', move) }
+  }, [])
+  return <canvas className="particles" ref={ref} aria-hidden="true" />
 }
